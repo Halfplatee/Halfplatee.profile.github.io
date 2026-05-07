@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mushahid Nawaz — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0f1f3d;
+      --gold: #c8963e;
+      --cream: #f5f0e8;
+      --muted: #6b7280;
+      --white: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--navy);
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: var(--navy);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 3rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 30%, rgba(200,150,62,0.18) 0%, transparent 60%),
+                  radial-gradient(ellipse at 20% 80%, rgba(200,150,62,0.10) 0%, transparent 50%);
+    }
+
+    .hero-tag {
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.2s forwards;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 9vw, 6rem);
+      color: var(--white);
+      line-height: 1.05;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.4s forwards;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      margin-top: 1.5rem;
+      font-size: 1rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.6);
+      max-width: 480px;
+      line-height: 1.7;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.6s forwards;
+    }
+
+    .hero-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.8s forwards;
+    }
+
+    .hero-contacts a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      font-size: 0.85rem;
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 0.45rem 1rem;
+      border-radius: 2rem;
+      transition: all 0.25s;
+    }
+
+    .hero-contacts a:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      color: rgba(255,255,255,0.3);
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeUp 1s 1.2s forwards;
+    }
+
+    .scroll-hint::after {
+      content: '';
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.3), transparent);
+      animation: scrollLine 1.5s ease-in-out infinite;
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 5rem 1.5rem;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      line-height: 1.2;
+      margin-bottom: 2.5rem;
+      color: var(--navy);
+    }
+
+    /* ── SUMMARY ── */
+    .summary-text {
+      font-size: 1.05rem;
+      font-weight: 300;
+      line-height: 1.9;
+      color: #374151;
+      border-left: 3px solid var(--gold);
+      padding-left: 1.5rem;
+    }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--navy); max-width: 100%; padding: 5rem 1.5rem; }
+    #skills .inner { max-width: 860px; margin: 0 auto; }
+    #skills .section-title { color: var(--white); }
+    #skills .section-label { color: var(--gold); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .skill-pill {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 0.5rem;
+      padding: 0.9rem 1.1rem;
+      color: rgba(255,255,255,0.8);
+      font-size: 0.88rem;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      transition: all 0.25s;
+      cursor: default;
+    }
+
+    .skill-pill:hover {
+      background: rgba(200,150,62,0.15);
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    /* ── EXPERIENCE ── */
+    .exp-card {
+      position: relative;
+      padding: 2rem;
+      background: var(--white);
+      border-radius: 1rem;
+      box-shadow: 0 4px 24px rgba(15,31,61,0.07);
+      border-left: 4px solid var(--gold);
+    }
+
+    .exp-role {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: var(--navy);
+      margin-bottom: 0.25rem;
+    }
+
+    .exp-org {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--gold);
+      margin-bottom: 0.15rem;
+    }
+
+    .exp-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .exp-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .exp-card ul li {
+      font-size: 0.92rem;
+      font-weight: 300;
+      color: #374151;
+      line-height: 1.6;
+      padding-left: 1.2rem;
+      position: relative;
+    }
+
+    .exp-card ul li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-size: 0.8rem;
+    }
+
+    /* ── EDUCATION ── */
+    .edu-card {
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+      padding: 1.75rem;
+      background: var(--white);
+      border-radius: 1rem;
+      box-shadow: 0 4px 24px rgba(15,31,61,0.06);
+    }
+
+    .edu-icon {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      background: var(--navy);
+      border-radius: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+    }
+
+    .edu-degree {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--navy);
+      margin-bottom: 0.2rem;
+    }
+
+    .edu-inst {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .edu-year {
+      margin-top: 0.4rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    /* ── CONTACT CTA ── */
+    .cta-section {
+      background: var(--navy);
+      max-width: 100%;
+      padding: 5rem 1.5rem;
+      text-align: center;
+    }
+
+    .cta-section .inner { max-width: 600px; margin: 0 auto; }
+    .cta-section .section-title { color: var(--white); margin-bottom: 0.75rem; }
+    .cta-section p { color: rgba(255,255,255,0.55); font-weight: 300; margin-bottom: 2rem; }
+
+    .cta-btn {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--white);
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.9rem 2.2rem;
+      border-radius: 3rem;
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .cta-btn:hover { opacity: 0.85; transform: scale(1.03); }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: var(--cream);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes scrollLine {
+      0%, 100% { transform: scaleY(1); opacity: 0.4; }
+      50%       { transform: scaleY(0.5); opacity: 0.1; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <p class="hero-tag">Resume · Portfolio</p>
+    <h1>Mushahid <em>Nawaz</em></h1>
+    <p class="hero-sub">Assistant Trainer &amp; Computer Science Student passionate about education, communication, and technology.</p>
+    <div class="hero-contacts">
+      <a href="tel:+916389924983">📞 +91 63899 24983</a>
+      <a href="mailto:mushahidnawaz32@gmail.com">✉ mushahidnawaz32@gmail.com</a>
+      <a href="#">📍 Lucknow, India 226001</a>
+    </div>
+    <div class="scroll-hint">Scroll</div>
+  </div>
+
+  <!-- SUMMARY -->
+  <section>
+    <p class="section-label reveal">About</p>
+    <h2 class="section-title reveal">A Brief Introduction</h2>
+    <p class="summary-text reveal">
+      Dynamic Assistant Trainer at the American Institute of English Language, skilled in effective communication and teaching academic English. Successfully enhanced student engagement through innovative lesson plans and collaborative workshops, fostering a positive learning environment for adult learners. Committed to delivering exceptional customer service and promoting language proficiency.
+    </p>
+  </section>
+
+  <!-- SKILLS -->
+  <div id="skills">
+    <div class="inner">
+      <p class="section-label reveal">What I Bring</p>
+      <h2 class="section-title reveal">Skills &amp; Expertise</h2>
+      <div class="skills-grid">
+        <div class="skill-pill reveal">Effective Communication</div>
+        <div class="skill-pill reveal">Teaching Academic English</div>
+        <div class="skill-pill reveal">Customer Service</div>
+        <div class="skill-pill reveal">Teaching Adults</div>
+        <div class="skill-pill reveal">Creative Writing</div>
+        <div class="skill-pill reveal">Data Entry</div>
+        <div class="skill-pill reveal">Computer Operations</div>
+        <div class="skill-pill reveal">Lesson Planning</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <section>
+    <p class="section-label reveal">Career</p>
+    <h2 class="section-title reveal">Work Experience</h2>
+    <div class="exp-card reveal">
+      <p class="exp-role">Assistant Trainer</p>
+      <p class="exp-org">American Institute of English Language</p>
+      <p class="exp-meta">Sitapur, India &nbsp;·&nbsp; July 2024 – June 2025</p>
+      <ul>
+        <li>Assisted in developing lesson plans for English language classes.</li>
+        <li>Supported lead trainers during instructional sessions and workshops.</li>
+        <li>Coordinated classroom activities and facilitated student engagement.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section style="padding-top:0">
+    <p class="section-label reveal">Academic Background</p>
+    <h2 class="section-title reveal">Education</h2>
+    <div class="edu-card reveal">
+      <div class="edu-icon">🎓</div>
+      <div>
+        <p class="edu-degree">Bachelor of Science — Computer Science</p>
+        <p class="edu-inst">Sri Sharda Group of Institutions, Lucknow, India</p>
+        <p class="edu-year">August 2025 – Current</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <div class="inner">
+      <h2 class="section-title reveal">Let's Connect</h2>
+      <p class="reveal">Open to teaching roles, internships, and collaborations. Feel free to reach out.</p>
+      <a class="cta-btn reveal" href="mailto:mushahidnawaz32@gmail.com">Send a Message</a>
+    </div>
+  </div>
+
+  <footer>© 2025 Mushahid Nawaz · Lucknow, India</footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
+
